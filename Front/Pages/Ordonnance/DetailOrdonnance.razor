@@ -1,0 +1,324 @@
+﻿@page "/ordonnances/details/{id:int}"
+@inject OrdonnanceService OrdonnanceService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="container mt-4">
+    @if (ordonnance == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Messages d'alerte -->
+        @if (!string.IsNullOrEmpty(successMessage))
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill"></i> <strong>@successMessage</strong>
+                <button type="button" class="btn-close" @onclick="() => successMessage = null"></button>
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i> <strong>@errorMessage</strong>
+                @if (medicamentsManquants != null && medicamentsManquants.Any())
+                {
+                    <ul class="mb-0 mt-2">
+                        @foreach (var med in medicamentsManquants)
+                        {
+                            <li>@med</li>
+                        }
+                    </ul>
+                }
+                <button type="button" class="btn-close" @onclick="() => { errorMessage = null; medicamentsManquants = null; }"></button>
+            </div>
+        }
+
+        <!-- En-tête -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title mb-0" style="color: #6f42c1;">
+                            <i class="bi bi-file-text me-2"></i>
+                            DÉTAILS ORDONNANCE - @ordonnance.Code
+                        </h5>
+                        <small class="text-muted">
+                            Statut:
+                            <span class="@(ordonnance.EstDelivree ? "text-success" : "text-warning")">
+                                @(ordonnance.EstDelivree ? "✓ Délivrée" : "✓ En attente")
+                            </span>
+                        </small>
+                    </div>
+                    @if (ordonnance.EstDelivree)
+                    {
+                        <span class="badge bg-success">
+                            <i class="bi bi-check-circle"></i> DÉLIVRÉE
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+                            <i class="bi bi-clock"></i> EN ATTENTE
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Informations Patient -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-3 text-primary">
+                    <i class="bi bi-person"></i> INFORMATIONS PATIENT
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Nom:</strong> @ordonnance.Patient?.Nom @ordonnance.Patient?.Prenom</p>
+                        <p><strong>CIN:</strong> @ordonnance.Patient?.CIN  </p>
+
+                        <p><strong>Date de naissance:</strong> @(ordonnance.Patient?.DateNaissance.ToString() ?? "N/A")</p>
+
+
+                    </div>
+                    <div class="col-md-6">
+                        <p>
+                            <strong>Age:</strong>
+                            @if (ordonnance.Patient?.DateNaissance != null)
+                            {
+                                <text>@CalculerAge(ordonnance.Patient.DateNaissance) ans</text>
+                            }
+                        </p>
+                        <p><strong>Téléphone:</strong> @(ordonnance.Patient?.Telephone ?? "N/A")</p>
+                        <p><strong>Adresse:</strong> @(ordonnance.Patient?.Adresse ?? "N/A")</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <!-- Informations Prescription -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-3 text-primary">
+                    <i class="bi bi-prescription2"></i> INFORMATIONS PRESCRIPTION
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Pharmacien:</strong> Phr. @ordonnance.Pharmacien?.Nom @ordonnance.Pharmacien?.Prenom</p>
+                        <p><strong>Spécialité:</strong> Pharmacien </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>N° RPPS:</strong> 10001234567</p>
+                        <p><strong>Date de prescription:</strong> @ordonnance.DateOrdonnance.ToShortDateString()</p>
+                        @if (ordonnance.EstDelivree && ordonnance.DateDelivrance.HasValue)
+                        {
+                            <p><strong>Date de délivrance:</strong> @ordonnance.DateDelivrance.Value.ToShortDateString() à @ordonnance.DateDelivrance.Value.ToShortTimeString()</p>
+                        }
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(ordonnance.Description))
+                {
+                    <div class="mt-2">
+                        <strong>Description:</strong>
+                        <p class="text-muted">@ordonnance.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Liste des Médicaments -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-3 text-primary">
+                    <i class="bi bi-capsule"></i> LISTE DES MÉDICAMENTS (@(ordonnance.OrdonnanceMedicaments?.Count ?? 0))
+                </h6>
+                @if (ordonnance.OrdonnanceMedicaments != null && ordonnance.OrdonnanceMedicaments.Any())
+                {
+                    <div class="list-group">
+                        @foreach (var item in ordonnance.OrdonnanceMedicaments.Select((om, index) => new { om, index }))
+                        {
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">@(item.index + 1). @(item.om.Medicament?.Nom ?? "N/A")</h6>
+                                        <p class="mb-1 text-muted">
+                                            <strong>Traitement:</strong> @(item.om.Traitement ?? "N/A")
+                                        </p>
+                                        <p class="mb-1 text-muted">
+                                            <strong>Durée:</strong> @(item.om.Duree ?? "N/A")
+                                        </p>
+                                        @if (!ordonnance.EstDelivree && item.om.Medicament != null)
+                                        {
+                                            <p class="mb-0 text-muted small">
+                                                <i class="bi bi-box-seam"></i> Stock disponible:
+                                                <span class="@(item.om.Medicament.QuantiteEnStock > 0 ? "text-success fw-bold" : "text-danger fw-bold")">
+                                                    @item.om.Medicament.QuantiteEnStock unités
+                                                </span>
+                                            </p>
+                                        }
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-info">Prix: @($"{item.om.Medicament?.Prix:N0}") TND</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">Aucun médicament dans cette ordonnance.</div>
+                }
+            </div>
+        </div>
+
+        <!-- Totaux -->
+        <div class="card mb-3 bg-light">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0 text-primary">
+                            <i class="bi bi-calculator"></i> TOTAL À PAYER
+                        </h5>
+                    </div>
+                    <div>
+                        <h4 class="mb-0 text-danger fw-bold">
+                            @($"{CalculerTotal():N0}") TND
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="d-flex justify-content-between mb-4">
+            <button class="btn btn-outline-secondary" @onclick="Retour">
+                <i class="bi bi-arrow-left"></i> RETOUR
+            </button>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary" @onclick="Print">
+                    <i class="bi bi-file-pdf"></i> IMPRIMER PDF
+                </button>
+                @if (!ordonnance.EstDelivree)
+                {
+                    @if (isDelivering)
+                    {
+                        <button class="btn btn-success btn-lg" disabled>
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                            Délivrance en cours...
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-success btn-lg" @onclick="DelivrerOrdonnance">
+                            <i class="bi bi-check-circle"></i> DÉLIVRER
+                        </button>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Ordonnance? ordonnance;
+    private bool isDelivering = false;
+    private string? successMessage;
+    private string? errorMessage;
+    private List<string>? medicamentsManquants;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOrdonnance();
+    }
+
+    private async Task LoadOrdonnance()
+    {
+        ordonnance = await OrdonnanceService.GetOrdonnanceByIdAsync(Id);
+    }
+
+    private int CalculerAge(DateOnly dateNaissance)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var age = today.Year - dateNaissance.Year;
+        if (today.DayOfYear < dateNaissance.DayOfYear)
+            age--;
+        return age;
+    }
+
+    private decimal CalculerTotal()
+    {
+        if (ordonnance?.OrdonnanceMedicaments == null)
+            return 0;
+
+        return ordonnance.OrdonnanceMedicaments
+            .Sum(om => om.Medicament?.Prix ?? 0);
+    }
+
+    private void Retour()
+    {
+        Navigation.NavigateTo("/ordonnance");
+    }
+
+    private async Task Print()
+    {
+        await JSRuntime.InvokeVoidAsync("print");
+    }
+
+    private async Task DelivrerOrdonnance()
+    {
+        // Vérifier d'abord le stock localement
+        var stockInsuffisant = ordonnance.OrdonnanceMedicaments
+            .Where(om => om.Medicament == null || om.Medicament.QuantiteEnStock < 1)
+            .Select(om => om.Medicament?.Nom ?? "Médicament inconnu")
+            .ToList();
+
+        if (stockInsuffisant.Any())
+        {
+            errorMessage = "Stock insuffisant pour les médicaments suivants :";
+            medicamentsManquants = stockInsuffisant;
+            return;
+        }
+
+        // Demander confirmation
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm",
+            $"Confirmer la délivrance de cette ordonnance ?\n\nMontant total : {CalculerTotal():N0} TND\n\nLe stock des médicaments sera diminué de 1 unité.");
+
+        if (!confirmed)
+            return;
+
+        isDelivering = true;
+        errorMessage = null;
+        successMessage = null;
+        medicamentsManquants = null;
+
+        var (success, message, medicaments) = await OrdonnanceService.DelivrerOrdonnanceAsync(Id);
+
+        if (success)
+        {
+            successMessage = message;
+            // Recharger l'ordonnance pour afficher le nouveau statut
+            await LoadOrdonnance();
+        }
+        else
+        {
+            errorMessage = message;
+            medicamentsManquants = medicaments;
+            // Recharger pour avoir les stocks à jour
+            await LoadOrdonnance();
+        }
+
+        isDelivering = false;
+    }
+}

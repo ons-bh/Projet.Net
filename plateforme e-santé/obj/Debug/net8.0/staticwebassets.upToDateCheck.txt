@@ -1,0 +1,13 @@
+wwwroot\Images\Medicaments\1d3f54ff-4a13-4957-a261-f3d81730cb38.jpg
+wwwroot\Images\Medicaments\377be8a3-9d67-4244-a4f2-2d7beefbff5b.jpg
+wwwroot\Images\Medicaments\39ceaec1-c10d-4d98-9123-35ba48c36c44.jpg
+wwwroot\Images\Medicaments\3f2ec1de-d1f4-4b89-abc2-cbffc4420b46.jpg
+wwwroot\Images\Medicaments\40a46c63-c4a3-4289-9ac9-eb8dbacc140e.jpg
+wwwroot\Images\Medicaments\41ecaa9d-8f50-4172-bfd1-c8e41bd49084.png
+wwwroot\Images\Medicaments\503b80b2-7197-40b6-8ea8-d1c6357d2466.jpg
+wwwroot\Images\Medicaments\5d27ccb2-a288-426c-a016-e1fc484ef2d0.jpg
+wwwroot\Images\Medicaments\67fd2953-e57a-42be-8772-f57053937218.png
+wwwroot\Images\Medicaments\778cfd9f-cfb9-44ff-af28-bd0a683f9451.jpg
+wwwroot\Images\Medicaments\8550c9d7-a014-4582-af36-a01d8cc51536.jpg
+wwwroot\Images\Medicaments\a4db7e64-d464-4444-85d9-c790284916f4.jpg
+wwwroot\Images\Medicaments\be21199a-c019-42b0-8a19-8b6e8a866b09.jpg

@@ -1,0 +1,59 @@
+﻿@page "/Account/login"
+@inject AuthenticationStateProvider provider
+@inject NavigationManager navManager
+
+<link rel="stylesheet" href="css/login.css" />
+
+<div class="login-container">
+    <div class="card shadow-lg p-4 login-card">
+        <div class="text-center mb-4">
+            <div class="icon-circle mb-3">
+                <i class="bi bi-info-lg text-white fs-2"></i>
+            </div>
+            <h3 class="fw-bold text-teal">PharmaSanté</h3>
+            <p class="text-muted small">Veuillez vous connecter à votre compte</p>
+        </div>
+        @if (error.Length > 0)
+        {
+            <div class="alert alert-danger alert-dismissible fade show small" role="alert">
+                <strong>@error</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        <div class="mb-3">
+            <label class="form-label fw-bold small text-muted">Adresse e-mail</label>
+            <input class="form-control" @bind="email" placeholder="Entrez votre adresse e-mail">
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold small text-muted">Mot de passe</label>
+            <input class="form-control" type="password" @bind="password" placeholder="Entrez votre mot de passe">
+        </div>
+        <div class="d-grid gap-2 mt-4">
+            <button class="btn btn-teal text-white fw-bold py-2" @onclick="LoginAsync">Se connecter</button>
+            <a class="btn btn-outline-secondary btn-sm mt-2" href="/" role="button">Annuler</a>
+        </div>
+        <div class="text-center mt-3">
+            <small class="text-muted">Vous n'avez pas de compte ? <a href="Account/register" class="text-teal text-decoration-none">Inscrivez-vous ici</a></small>
+        </div>
+    </div>
+</div>
+
+@code {
+    public string email = "";
+    public string password = "";
+    public string error = "";
+
+    private async Task LoginAsync()
+    {
+        var authStateProvider = (CustomAuthStateProvider)provider;
+        var formResult = await authStateProvider.LoginAsync(email, password);
+        if (formResult.IsSuccess)
+        {
+            navManager.NavigateTo("/");
+        }
+        else
+        {
+            error = formResult.ErrorMessage;
+        }
+    }
+}

@@ -1,0 +1,65 @@
+﻿/* wwwroot/css/login.css */
+
+.login-container {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.login-card {
+    width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    border: none;
+    backdrop-filter: blur(5px);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #17a2b8, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.text-teal {
+    color: #17a2b8;
+}
+
+.btn-teal {
+    background: linear-gradient(135deg, #17a2b8, #20c997);
+    border: none;
+}
+
+    .btn-teal:hover {
+        background: linear-gradient(135deg, #138496, #1aa179);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(23, 162, 184, 0.3);
+        transition: all 0.3s ease;
+    }
+
+.form-control:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 0.25rem rgba(23, 162, 184, 0.25);
+}
+
+/* Responsive design pour mobile */
+@media (max-width: 576px) {
+    .login-card {
+        width: 90%;
+        margin: 0 20px;
+    }
+}

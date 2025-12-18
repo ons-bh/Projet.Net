@@ -1,0 +1,158 @@
+﻿@page "/medicament/details/{id:int}"
+@inject MedicamentService MedicamentService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Détails du médicament - @medicament?.Nom</PageTitle>
+
+<div class="container py-5">
+    @if (isLoading)
+    {
+        <div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+            <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+        </div>
+    }
+    else if (medicament == null)
+    {
+        <div class="alert alert-danger text-center">
+            <h4>Médicament non trouvé</h4>
+            <button class="btn btn-outline-danger mt-3" @onclick="RetourListe">
+                Retour à la liste
+            </button>
+        </div>
+    }
+    else
+    {
+      
+
+        <div class="row g-5 align-items-start">
+            <!-- Image du médicament -->
+            <div class="col-lg-5">
+                <div class="position-relative">
+                    @if (!string.IsNullOrEmpty(medicament.ImageUrl))
+                    {
+                        <img src="@GetImagePath(medicament.ImageUrl)"
+                             class="img-fluid rounded-4 shadow-lg"
+                             style="object-fit: cover; height: 480px; width: 100%;"
+                             alt="@medicament.Nom">
+                    }
+                    else
+                    {
+                        <div class="bg-gradient-primary bg-opacity-10 rounded-4 d-flex flex-column align-items-center justify-content-center shadow-lg"
+                             style="height: 480px;">
+                            <i class="bi bi-capsule-pill text-primary" style="font-size: 7rem; opacity: 0.6;"></i>
+                            <small class="text-muted mt-3">Aucune image disponible</small>
+                        </div>
+                    }
+
+                    <!-- Badge prix flottant -->
+                    <div class="position-absolute top-0 end-0 m-4">
+                        <span class="badge bg-primary fs-4 px-4 py-3 rounded-pill shadow">
+                            @($"{medicament.Prix:N0} TND")
+
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations détaillées -->
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold mb-3">@medicament.Nom.ToUpper()</h1>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-upc-scan text-primary" style="font-size: 2rem;"></i>
+                                <h6 class="mt-3 text-muted">Référence</h6>
+                                <p class="fw-bold fs-5">@medicament.Reference</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-box-seam text-success" style="font-size: 2rem;"></i>
+                                <h6 class="mt-3 text-muted">Stock</h6>
+                                <p class="fw-bold fs-5 @(medicament.QuantiteEnStock > 0 ? "text-success" : "text-danger")">
+                                    @medicament.QuantiteEnStock unité(s)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                  
+                </div>
+
+                <!-- Description -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0">
+                            <i class="bi bi-file-earmark-text text-primary me-2"></i>
+                            Description complète
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        @if (string.IsNullOrWhiteSpace(medicament.Description))
+                        {
+                            <p class="text-muted fst-italic">Aucune description disponible.</p>
+                        }
+                        else
+                        {
+                            <p class="lead">@medicament.Description</p>
+                        }
+                    </div>
+                </div>
+            </div>
+                <!-- Bouton retour stylisé -->
+                <div class="mb-4">
+                    <button class="btn btn-outline-dark rounded-pill px-4" @onclick="RetourListe">
+                        <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+                    </button>
+               
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Medicament? medicament;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadMedicament();
+    }
+
+    private async Task LoadMedicament()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            medicament = await MedicamentService.GetMedicamentByIdAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erreur lors du chargement : {ex.Message}");
+            // Optionnel : afficher un toast/notification
+        }
+        finally { }
+        isLoading = false;
+        }
+
+    private void RetourListe() => NavigationManager.NavigateTo("/medicament");
+
+    private string GetImagePath(string imagePath)
+    {
+        if (string.IsNullOrEmpty(imagePath)) return string.Empty;
+        if (imagePath.StartsWith("http") || imagePath.StartsWith("data:")) return imagePath;
+        return imagePath.StartsWith("/") ? imagePath : $"/Images/Medicaments/{imagePath}";
+    }
+}

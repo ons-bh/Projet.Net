@@ -1,0 +1,234 @@
+﻿@page "/patient"
+@inject PatientService PatientService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="container-fluid p-4">
+    <div class="d-flex align-items-center mb-4">
+        <i class="bi bi-people-fill fs-2 text-primary me-3"></i>
+        <h3 class="mb-0">GESTION DES PATIENTS</h3>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-10">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text"
+                               class="form-control border-start-0"
+                               placeholder="[Rechercher par nom, prénom, CIN...]"
+                               @bind="searchTerm"
+                               @bind:event="oninput"
+                               @onkeyup="OnSearchKeyUp">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-primary w-100" @onclick="Search" disabled="@isLoading">
+                        <i class="bi bi-search me-2"></i>CHERCHER
+                    </button>
+                </div>
+            </div>
+
+            @if (isLoading)
+            {
+                <div class="text-center my-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                    <p class="mt-2">Chargement des patients...</p>
+                </div>
+            }
+            else if (errorMessage != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i>@errorMessage
+                    <button type="button" class="btn-close" @onclick="() => errorMessage = null"></button>
+                </div>
+            }
+            else
+            {
+                <div class="mb-3">
+                    <strong>@filteredPatients.Count patients enregistrés</strong>
+                </div>
+
+                @if (filteredPatients.Count == 0)
+                {
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle me-2"></i>
+                        @if (string.IsNullOrWhiteSpace(searchTerm))
+                        {
+                            <span>Aucun patient enregistré.</span>
+                        }
+                        else
+                        {
+                            <span>Aucun patient trouvé pour "@searchTerm".</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    @foreach (var patient in filteredPatients)
+                    {
+                        <div class="card mb-3 patient-card">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-1 text-center">
+                                        <div class="avatar-circle">
+                                            <i class="bi bi-person fs-1 text-primary"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="mb-0 fw-bold">@patient.Nom.ToUpper() @patient.Prenom.ToUpper()</h5>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="patient-info">
+                                            <p class="mb-1"><strong>CIN:</strong> @patient.CIN</p>
+                                            <p class="mb-1"><strong>Âge:</strong> @CalculerAge(patient.DateNaissance) ans </p>
+                                            <p class="mb-1"><strong>Téléphone:</strong> @(string.IsNullOrEmpty(patient.Telephone) ? "Non renseigné" : patient.Telephone)</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <button class="btn btn-outline-primary btn-sm" @onclick="() => ViewDetails(patient.Id)">
+                                            <i class="bi bi-info-circle-fill me-2"></i>DÉTAILS
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .patient-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .patient-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+    .avatar-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .patient-info p {
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    .btn-outline-primary {
+        border-color: #7c3aed;
+        color: #7c3aed;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #7c3aed;
+            color: white;
+        }
+
+    .input-group-text {
+        border-right: none;
+    }
+
+    .form-control:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.25);
+    }
+
+    .spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+</style>
+
+@code {
+    private string searchTerm = "";
+    private List<Patient> patients = new();
+    private List<Patient> filteredPatients = new();
+    private bool isLoading = true;
+    private string? errorMessage = null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPatients();
+    }
+
+    private async Task LoadPatients()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = null;
+
+            patients = await PatientService.GetAllPatients();
+            filteredPatients = patients;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors du chargement des patients: {ex.Message}";
+            Console.WriteLine($"Erreur: {ex}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task Search()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(searchTerm))
+            {
+                filteredPatients = patients;
+            }
+            else
+            {
+                filteredPatients = await PatientService.SearchPatientsAsync(searchTerm);
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors de la recherche: {ex.Message}";
+        }
+    }
+
+    private async Task OnSearchKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await Search();
+        }
+    }
+
+    private void ViewDetails(int patientId)
+    {
+        Navigation.NavigateTo($"/patients/{patientId}/details");
+    }
+
+    private int CalculerAge(DateOnly dateNaissance)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var age = today.Year - dateNaissance.Year;
+        if (today.DayOfYear < dateNaissance.DayOfYear)
+            age--;
+        return age;
+    }
+}

@@ -1,0 +1,44 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager navigationManager
+@inject AuthenticationStateProvider provider
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <AuthorizeView>
+                <Authorized>
+                    <div class="d-flex align-items-center">
+                        <a href="profile" class="me-3 text-dark text-decoration-none fw-bold d-flex align-items-center">
+                            <i class="bi bi-person me-2"></i>
+                            @context.User.Identity?.Name
+                        </a>
+                        <button class="btn btn-Secondary d-flex align-items-center" @onclick="Logout">
+                            <i class="bi bi-box-arrow-right me-2"></i>
+                        </button>
+                    </div>
+                </Authorized>
+                <NotAuthorized>
+                    <!-- Login and Register links removed as requested -->
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+@code {
+    private void Logout()
+    {
+
+        var authStateProvider = (CustomAuthStateProvider)provider;
+        authStateProvider.Logout();
+        navigationManager.NavigateTo("Account/login");
+
+    }
+}

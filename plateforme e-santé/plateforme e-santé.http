@@ -1,0 +1,6 @@
+@plateforme_e_santé_HostAddress = http://localhost:5276
+
+GET {{plateforme_e_santé_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

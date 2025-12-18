@@ -1,0 +1,181 @@
+﻿/* wwwroot/css/dashboard.css */
+
+/* Landing Page pour utilisateurs non connectés */
+.landing-page {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 10%;
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    margin: -1.5rem;
+}
+
+    /* Overlay pour améliorer la lisibilité du texte */
+    .landing-page::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(240, 251, 251, 0.85) 0%, rgba(224, 242, 241, 0.75) 100%);
+        z-index: 1;
+    }
+
+.landing-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.text-teal {
+    color: #17a2b8;
+}
+
+.btn-teal {
+    background: linear-gradient(135deg, #17a2b8, #20c997);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+    .btn-teal:hover {
+        background: linear-gradient(135deg, #138496, #1aa179);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+        color: white;
+    }
+
+.btn-outline-teal {
+    color: #17a2b8;
+    border: 2px solid #17a2b8;
+    background-color: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+    .btn-outline-teal:hover {
+        background-color: rgba(23, 162, 184, 0.1);
+        color: #138496;
+        border-color: #138496;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(23, 162, 184, 0.2);
+    }
+
+/* Statistics Cards */
+.stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+
+/* Icon styling */
+.icon-purple {
+    background-color: rgba(111, 66, 193, 0.1);
+    color: #6f42c1;
+}
+
+/* Search Bar Styling */
+.input-group-text {
+    background-color: white;
+    border-right: 0;
+}
+
+.form-control.border-start-0 {
+    border-left: 0;
+}
+
+.form-control:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 0.25rem rgba(23, 162, 184, 0.15);
+}
+
+.input-group-text:has(+ .form-control:focus) {
+    border-color: #17a2b8;
+}
+
+/* Welcome Section */
+.container-fluid h4 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.container-fluid .text-muted {
+    color: #6c757d !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .landing-page {
+        padding-left: 5%;
+        padding-right: 5%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .landing-content {
+        max-width: 100%;
+    }
+
+    .d-flex.gap-3 {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-lg {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .landing-page h1.display-4 {
+        font-size: 2.5rem;
+    }
+
+    .landing-page p.fs-5 {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* Animation pour les cartes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.col-md-3:nth-child(1) .stat-card {
+    animation-delay: 0.1s;
+}
+
+.col-md-3:nth-child(2) .stat-card {
+    animation-delay: 0.2s;
+}
+
+.col-md-3:nth-child(3) .stat-card {
+    animation-delay: 0.3s;
+}
+
+.col-md-3:nth-child(4) .stat-card {
+    animation-delay: 0.4s;
+}

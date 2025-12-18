@@ -1,0 +1,270 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|solutionrelative:plateforme e-sant\u00E9\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\controllers\\ordonnancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|solutionrelative:plateforme e-sant\u00E9\\controllers\\ordonnancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|solutionrelative:plateforme e-sant\u00E9\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\repositories\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|solutionrelative:plateforme e-sant\u00E9\\repositories\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\controllers\\pharmaciencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|solutionrelative:plateforme e-sant\u00E9\\controllers\\pharmaciencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FEAB1F93-5462-4CCC-A439-81D18F2D4485}|plateforme e-sant\u00E9\\plateforme e-sant\u00E9.csproj|solutionrelative:plateforme e-sant\u00E9\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\front\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|solutionrelative:front\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\front\\pages\\ordonnance\\detailordonnance.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|solutionrelative:front\\pages\\ordonnance\\detailordonnance.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\front\\pages\\patient\\listepatient.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|solutionrelative:front\\pages\\patient\\listepatient.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\front\\pages\\patient\\detailspatient.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{44300DBC-3D2D-4E4E-8B7A-446BA42C5E51}|Front\\Front.csproj|solutionrelative:front\\pages\\patient\\detailspatient.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\pharmacien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|solutionrelative:metiers\\pharmacien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\medicament.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|solutionrelative:metiers\\medicament.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\ordonnancemedicament.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|solutionrelative:metiers\\ordonnancemedicament.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\ordonnance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|solutionrelative:metiers\\ordonnance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|c:\\users\\lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADCE5D6B-2854-42DC-B9B0-D960F6518F39}|metiers\\metiers.csproj|solutionrelative:metiers\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\appsettings.json",
+              "RelativeDocumentMoniker": "plateforme e-sant\u00E9\\appsettings.json",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\appsettings.json",
+              "RelativeToolTip": "plateforme e-sant\u00E9\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-18T11:07:55.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "OrdonnanceController.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Controllers\\OrdonnanceController.cs",
+              "RelativeDocumentMoniker": "plateforme e-sant\u00E9\\Controllers\\OrdonnanceController.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Controllers\\OrdonnanceController.cs",
+              "RelativeToolTip": "plateforme e-sant\u00E9\\Controllers\\OrdonnanceController.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAAAHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T10:11:21.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Repositories\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "plateforme e-sant\u00E9\\Repositories\\GenericRepository.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Repositories\\GenericRepository.cs",
+              "RelativeToolTip": "plateforme e-sant\u00E9\\Repositories\\GenericRepository.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAAAE4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T10:10:32.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IGenericRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Repositories\\IGenericRepository.cs",
+              "RelativeDocumentMoniker": "plateforme e-sant\u00E9\\Repositories\\IGenericRepository.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Repositories\\IGenericRepository.cs",
+              "RelativeToolTip": "plateforme e-sant\u00E9\\Repositories\\IGenericRepository.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T10:09:55.539Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PharmacienController.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Controllers\\PharmacienController.cs",
+              "RelativeDocumentMoniker": "plateforme e-sant\u00E9\\Controllers\\PharmacienController.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Controllers\\PharmacienController.cs",
+              "RelativeToolTip": "plateforme e-sant\u00E9\\Controllers\\PharmacienController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAACMAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T09:57:09.175Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Profile.razor",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Profile.razor",
+              "RelativeDocumentMoniker": "Front\\Pages\\Profile.razor",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Profile.razor",
+              "RelativeToolTip": "Front\\Pages\\Profile.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T09:56:29.687Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ListePatient.razor",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Patient\\ListePatient.razor",
+              "RelativeDocumentMoniker": "Front\\Pages\\Patient\\ListePatient.razor",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Patient\\ListePatient.razor",
+              "RelativeToolTip": "Front\\Pages\\Patient\\ListePatient.razor",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T09:49:22.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Pharmacien.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Pharmacien.cs",
+              "RelativeDocumentMoniker": "metiers\\Pharmacien.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Pharmacien.cs",
+              "RelativeToolTip": "metiers\\Pharmacien.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T00:13:57.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Patient.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Patient.cs",
+              "RelativeDocumentMoniker": "metiers\\Patient.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Patient.cs",
+              "RelativeToolTip": "metiers\\Patient.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T00:13:44.879Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DetailOrdonnance.razor",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Ordonnance\\DetailOrdonnance.razor",
+              "RelativeDocumentMoniker": "Front\\Pages\\Ordonnance\\DetailOrdonnance.razor",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Ordonnance\\DetailOrdonnance.razor",
+              "RelativeToolTip": "Front\\Pages\\Ordonnance\\DetailOrdonnance.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T22:39:06.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "plateforme e-sant\u00E9\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\plateforme e-sant\u00E9\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "plateforme e-sant\u00E9\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAYwKQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T09:37:15.36Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "OrdonnanceMedicament.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\OrdonnanceMedicament.cs",
+              "RelativeDocumentMoniker": "metiers\\OrdonnanceMedicament.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\OrdonnanceMedicament.cs",
+              "RelativeToolTip": "metiers\\OrdonnanceMedicament.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA7wCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T00:14:07.189Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Medicament.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Medicament.cs",
+              "RelativeDocumentMoniker": "metiers\\Medicament.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Medicament.cs",
+              "RelativeToolTip": "metiers\\Medicament.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAiwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T00:14:22.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DetailsPatient.razor",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Patient\\DetailsPatient.razor",
+              "RelativeDocumentMoniker": "Front\\Pages\\Patient\\DetailsPatient.razor",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\Front\\Pages\\Patient\\DetailsPatient.razor",
+              "RelativeToolTip": "Front\\Pages\\Patient\\DetailsPatient.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T09:49:17.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Ordonnance.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Ordonnance.cs",
+              "RelativeDocumentMoniker": "metiers\\Ordonnance.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\plateforme e-sant\u00E9\\metiers\\Ordonnance.cs",
+              "RelativeToolTip": "metiers\\Ordonnance.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T00:14:14.869Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

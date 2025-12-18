@@ -1,0 +1,194 @@
+﻿@page "/patients/{Id:int}/details"
+@inject PatientService PatientService
+@inject OrdonnanceService OrdonnanceService
+@inject NavigationManager Navigation
+
+<div class="container mt-4">
+    <div class="d-flex align-items-center mb-4">
+        <button class="btn btn-outline-secondary me-3" @onclick="GoBack">
+            <i class="bi bi-arrow-left"></i> Retour
+        </button>
+        <h3 class="mb-0 text-primary">Dossier Patient</h3>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center my-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+        </div>
+    }
+    else if (patient == null)
+    {
+        <div class="alert alert-danger">
+            Patient introuvable.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Patient Information Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white border-bottom-0 pt-4 text-center">
+                        <div class="avatar-circle mx-auto mb-3">
+                            <i class="bi bi-person fs-1 text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold">@patient.Nom.ToUpper() @patient.Prenom.ToUpper()</h4>
+                        <span class="badge bg-light text-dark border">Patient</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="patient-details">
+                            <div class="mb-3">
+                                <label class="text-muted small">CIN</label>
+                                <div class="fw-bold">@patient.CIN</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted small">Date de naissance / Âge</label>
+                                <div class="fw-bold">
+                                    @patient.DateNaissance.ToString("dd/MM/yyyy")
+                                    <span class="text-muted fw-normal">(@CalculerAge(patient.DateNaissance) ans)</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted small">Sexe</label>
+                                <div class="fw-bold">@patient.Sexe</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted small">Téléphone</label>
+                                <div class="fw-bold">@(string.IsNullOrEmpty(patient.Telephone) ? "Non renseigné" : patient.Telephone)</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted small">Adresse</label>
+                                <div class="fw-bold">@(string.IsNullOrEmpty(patient.Adresse) ? "Non renseignée" : patient.Adresse)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ordonnances List -->
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 text-primary"><i class="bi bi-file-earmark-medical me-2"></i>Historique des Ordonnances</h5>
+                            <span class="badge bg-primary rounded-pill">@patientOrdonnances.Count</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        @if (patientOrdonnances.Count == 0)
+                        {
+                            <div class="text-center py-5 text-muted">
+                                <i class="bi bi-folder-x fs-1 mb-2"></i>
+                                <p>Aucune ordonnance trouvée pour ce patient.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var ord in patientOrdonnances.OrderByDescending(o => o.DateOrdonnance))
+                                {
+                                    <div class="list-group-item list-group-item-action p-3">
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+                                            <div>
+                                                <div class="d-flex align-items-center mb-1">
+                                                    <h6 class="mb-0 me-2">Code: @ord.Code</h6>
+                                                    @if (ord.EstDelivree)
+                                                    {
+                                                        <span class="badge bg-success bg-opacity-10 text-success border border-success">Délivrée</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">En attente</span>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-calendar-event me-1"></i>
+                                                    @ord.DateOrdonnance.ToShortDateString()
+                                                </small>
+                                            </div>
+                                            <button class="btn btn-sm btn-outline-primary" @onclick="() => ViewOrdonnanceDetails(ord.Id)">
+                                                Voir détails <i class="bi bi-chevron-right ms-1"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Patient? patient;
+    private List<Ordonnance> patientOrdonnances = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        try
+        {
+            isLoading = true;
+
+            // Load patient details
+            patient = await PatientService.GetPatientById(Id);
+
+            // Load all ordonnances and filter for this patient
+            // Note: In a real app with many records, we should have a specific API endpoint
+            var allOrdonnances = await OrdonnanceService.GetAllOrdonnancesAsync();
+            patientOrdonnances = allOrdonnances.Where(o => o.PatientId == Id).ToList();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading patient details: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private int CalculerAge(DateOnly dateNaissance)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var age = today.Year - dateNaissance.Year;
+        if (today.DayOfYear < dateNaissance.DayOfYear)
+            age--;
+        return age;
+    }
+
+    private void ViewOrdonnanceDetails(int ordonnanceId)
+    {
+        Navigation.NavigateTo($"/ordonnances/details/{ordonnanceId}");
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/patient");
+    }
+}

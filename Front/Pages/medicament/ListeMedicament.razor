@@ -1,0 +1,151 @@
+﻿@page "/medicament"
+@inject MedicamentService MedicamentService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Catalogue des Médicaments</PageTitle>
+
+<div class="container mt-4">
+    <h3 class="text-center mb-4">Catalogue des Médicaments</h3>
+
+    <!-- Barre de recherche -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="input-group input-group-lg">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Rechercher un médicament par nom..."
+                       @bind="searchText"
+                       @bind:event="oninput"
+                       @onkeyup="FilterMedicaments">
+
+                    <button class="btn btn-primary" @onclick="async () => await FilterMedicaments()">
+                    <i class="bi bi-search"></i> Rechercher
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+        </div>
+    }
+    else if (filteredMedicaments == null || !filteredMedicaments.Any())
+    {
+        <div class="alert alert-info text-center">
+            @if (string.IsNullOrEmpty(searchText))
+            {
+                <p>Aucun médicament disponible.</p>
+            }
+            else
+            {
+                <p>Aucun résultat pour "<strong>@searchText</strong>"</p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @foreach (var medicament in filteredMedicaments)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm hover-card">
+                        @if (!string.IsNullOrEmpty(medicament.ImageUrl))
+                        {
+
+                            <img src="@GetImagePath(medicament.ImageUrl)"
+                                 class="card-img-top"
+                                 alt="@medicament.Nom.ToUpper()"
+                                 style="height: 180px; object-fit: cover;"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="card-img-top bg-light align-items-center justify-content-center" style="height: 180px; display: none;">
+                                <i class="bi bi-capsule-pill" style="font-size: 3rem; color: #6c757d;"></i>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                                <i class="bi bi-capsule-pill" style="font-size: 3rem; color: #6c757d;"></i>
+                            </div>
+                        }
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate" title="@medicament.Nom.ToUpper()">@medicament.Nom.ToUpper()</h5>
+                            <p class="card-text text-primary fw-bold fs-5 mt-auto">@($"{medicament.Prix:N0} TND")
+</p>
+                            <button class="btn btn-outline-primary w-100 mt-2" @onclick="() => VoirDetails(medicament.Id)">
+                                <i class="bi bi-eye"></i> Voir détails
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination ou compteur -->
+        <div class="text-center mt-4">
+            <p class="text-muted">@filteredMedicaments.Count médicament(s) affiché(s)</p>
+        </div>
+    }
+</div>
+
+
+
+@code {
+    private List<Medicament> medicaments = new();
+    private List<Medicament> filteredMedicaments = new();
+    private bool isLoading = true;
+    private string searchText = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadMedicaments();
+    }
+
+    private async Task LoadMedicaments()
+    {
+        isLoading = true;
+        medicaments = await MedicamentService.GetAllMedicamentsAsync();
+        filteredMedicaments = medicaments;
+        isLoading = false;
+    }
+
+
+
+    private void VoirDetails(int id)
+    {
+        NavigationManager.NavigateTo($"/medicament/details/{id}");
+    }
+
+    private string GetImagePath(string imagePath)
+    {
+        if (string.IsNullOrEmpty(imagePath))
+            return string.Empty;
+
+        // Si c'est déjà un chemin complet ou data URI
+        if (imagePath.StartsWith("http") || imagePath.StartsWith("data:"))
+            return imagePath;
+
+        // Si c'est juste le nom de fichier
+        if (!imagePath.StartsWith("/"))
+            return $"/Images/Medicaments/{imagePath}";
+
+        return imagePath;
+
+        
+    }
+    //recherche par nom du medicament
+    private async Task FilterMedicaments()
+    {
+        if (string.IsNullOrWhiteSpace(searchText))
+        {
+            filteredMedicaments = medicaments;
+        }
+        else
+        {
+            filteredMedicaments = await MedicamentService.SearchMedicamentsAsync(searchText);
+        }
+    }
+}

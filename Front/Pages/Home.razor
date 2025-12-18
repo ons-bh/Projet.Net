@@ -1,0 +1,125 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Authorization
+@using Front.Services
+@using Front.Model
+@inject DashboardService DashboardService
+@inject AuthenticationStateProvider AuthStateProvider
+
+<link rel="stylesheet" href="css/dashboard.css" />
+
+<PageTitle>Dashboard</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        <div class="container-fluid mt-4">
+            <!-- Search Bar -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control border-start-0" placeholder="Rechercher...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Message -->
+            <div class="mb-4">
+                <h4>Bienvenue Phr. @context.User.Identity?.Name</h4>
+                <p class="text-muted">Statistiques du jour</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-4">
+                <!-- Ordonnances -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm stat-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-3 bg-danger  bg-opacity-10 text-danger ">
+                                    <i class="bi bi-file-text fs-4"></i>
+                                </div>
+                            </div>
+                            <h6 class="card-subtitle mb-2 text-muted">Ordonnances</h6>
+                            <h3 class="card-title mb-0">@(stats?.TotalOrdonnances ?? 0)</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Délivrées -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm stat-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-3 bg-success bg-opacity-10 text-success">
+                                    <i class="bi bi-check-circle fs-4"></i>
+                                </div>
+                            </div>
+                            <h6 class="card-subtitle mb-2 text-muted">Délivrées</h6>
+                            <h3 class="card-title mb-0">@(stats?.OrdonnancesDelivrees ?? 0)</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- En attente -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm stat-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-3 bg-warning bg-opacity-10 text-warning">
+                                    <i class="bi bi-clock fs-4"></i>
+                                </div>
+                            </div>
+                            <h6 class="card-subtitle mb-2 text-muted">En attente</h6>
+                            <h3 class="card-title mb-0">@(stats?.OrdonnancesEnAttente ?? 0)</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patients -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm stat-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-3 icon-purple">
+                                    <i class="bi bi-people fs-4"></i>
+                                </div>
+                            </div>
+                            <h6 class="card-subtitle mb-2 text-muted">Patients</h6>
+                            <h3 class="card-title mb-0">@(stats?.TotalPatients ?? 0)</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <div class="landing-page">
+            <div class="landing-content">
+                <h1 class="fw-bold text-dark display-4">Bienvenue</h1>
+                <h1 class="fw-bold text-teal display-4 mb-4">PharmaSanté</h1>
+
+                <p class="text-muted fs-5 mb-5">Votre plateforme de santé et de bien-être pharmaceutique</p>
+
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="Account/login" class="btn btn-teal btn-lg px-4">Se connecter</a>
+                    <a href="Account/register" class="btn btn-outline-teal btn-lg px-4">S'inscrire</a>
+                </div>
+            </div>
+        </div>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private DashboardStats? stats;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        if (user.Identity != null && user.Identity.IsAuthenticated)
+        {
+            stats = await DashboardService.GetStatsAsync();
+        }
+    }
+}

@@ -1,0 +1,166 @@
+﻿@page "/ordonnance"
+@inject OrdonnanceService OrdonnanceService
+@inject NavigationManager Navigation
+
+<div class="container mt-4">
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title text-primary"><i class="bi bi-file-medical"></i> GESTION DES ORDONNANCES</h5>
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label class="form-label text-primary"><i class="bi bi-search"></i> Filtres:</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Patient..." @bind="searchTerm" @bind:event="oninput" />
+                        <button class="btn btn-outline-secondary" type="button" @onclick="FiltrerOrdonnances">Rechercher</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-white">
+            <ul class="nav nav-tabs card-header-tabs">
+                <li class="nav-item">
+                    <a class="nav-link @(activeTab == "Toutes" ? "active text-danger border-bottom-danger" : "text-secondary")" href="javascript:void(0)" @onclick='() => SetTab("Toutes")'>
+                        <i class="bi bi-list-ul"></i> Toutes (@filteredOrdonnances.Count)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(activeTab == "EnAttente" ? "active text-warning border-bottom-warning" : "text-secondary")" href="javascript:void(0)" @onclick='() => SetTab("EnAttente")'>
+                        <i class="bi bi-clock"></i> En attente (@filteredOrdonnances.Count(o => !o.EstDelivree))
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(activeTab == "Delivrees" ? "active text-success border-bottom-success" : "text-secondary")" href="javascript:void(0)" @onclick='() => SetTab("Delivrees")'>
+                        <i class="bi bi-check-circle"></i> Délivrées (@filteredOrdonnances.Count(o => o.EstDelivree))
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            @if (ordonnances == null)
+            {
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                </div>
+            }
+            else if (!filteredOrdonnances.Any())
+            {
+                <div class="alert alert-info">Aucune ordonnance trouvée.</div>
+            }
+            else
+            {
+                @foreach (var ordonnance in GetDisplayedOrdonnances())
+                {
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="text-secondary">@ordonnance.Code</h6>
+                                    <div class="@(ordonnance.EstDelivree ? "text-success" : "text-warning")">
+                                        <i class="bi @(ordonnance.EstDelivree ? "bi-check-circle" : "bi-clock")"></i>
+                                        @(ordonnance.EstDelivree ? "Délivrée" : "En attente")
+                                    </div>
+                                    <small class="text-muted">Expire le: @(ordonnance.DateOrdonnance.AddYears(1).ToShortDateString())</small>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="text-dark"><i class="bi bi-person"></i> @(ordonnance.Patient?.Nom + " " + ordonnance.Patient?.Prenom ?? "Patient Inconnu")</h6>
+                                    <div class="text-muted"><i class="bi bi-person-badge"></i> @(ordonnance.Pharmacien?.Nom ?? "Pharmacien Inconnu")</div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <div class="text-primary mb-2"><i class="bi bi-calendar"></i> @ordonnance.DateOrdonnance.ToShortDateString()</div>
+                                    <div class="text-danger"><i class="bi bi-capsule"></i> @(ordonnance.OrdonnanceMedicaments?.Count ?? 0) médicaments</div>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="d-flex justify-content-start gap-2">
+                                <a href="/ordonnances/details/@ordonnance.Id" class="text-decoration-none text-purple">[ <i class="bi bi-eye"></i> DÉTAILS ]</a>
+                                @if (!ordonnance.EstDelivree)
+                                {
+                                    <a href="javascript:void(0)" class="text-decoration-none text-success" @onclick="() => DelivrerOrdonnance(ordonnance)">[ <i class="bi bi-check-circle"></i> DÉLIVRER ]</a>
+                                }
+                                <a href="javascript:void(0)" class="text-decoration-none text-purple">[ <i class="bi bi-file-pdf"></i> PDF ]</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-purple {
+        color: #6f42c1;
+    }
+    .border-bottom-danger {
+        border-bottom: 3px solid #dc3545 !important;
+    }
+    .border-bottom-warning {
+        border-bottom: 3px solid #ffc107 !important;
+    }
+    .border-bottom-success {
+        border-bottom: 3px solid #198754 !important;
+    }
+</style>
+
+@code {
+    private List<Ordonnance> ordonnances;
+    private List<Ordonnance> filteredOrdonnances = new();
+    private string searchTerm = "";
+    private string activeTab = "Toutes";
+
+    protected override async Task OnInitializedAsync()
+    {
+        ordonnances = await OrdonnanceService.GetAllOrdonnancesAsync();
+        FiltrerOrdonnances();
+    }
+
+    private void SetTab(string tab)
+    {
+        activeTab = tab;
+        FiltrerOrdonnances(); // Re-apply filter based on tab
+    }
+
+    private void FiltrerOrdonnances()
+    {
+        if (ordonnances == null) return;
+
+        var query = ordonnances.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            query = query.Where(o =>
+                (o.Patient?.Nom?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                (o.Code?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ?? false)
+            );
+        }
+
+        filteredOrdonnances = query.ToList();
+    }
+
+    private IEnumerable<Ordonnance> GetDisplayedOrdonnances()
+    {
+        switch (activeTab)
+        {
+            case "EnAttente":
+                return filteredOrdonnances.Where(o => !o.EstDelivree);
+            case "Delivrees":
+                return filteredOrdonnances.Where(o => o.EstDelivree);
+            default:
+                return filteredOrdonnances;
+        }
+    }
+
+    private async Task DelivrerOrdonnance(Ordonnance ordonnance)
+    {
+        // Implementation for delivery will be added later or as needed
+        // await OrdonnanceService.DelivrerOrdonnanceAsync(ordonnance.Id);
+        // ordonnance.EstDelivree = true;
+    }
+}

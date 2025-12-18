@@ -1,0 +1,12 @@
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.csproj.AssemblyReference.cache
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.AssemblyInfoInputs.cache
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.AssemblyInfo.cs
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\bin\Debug\net8.0\metiers.deps.json
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\bin\Debug\net8.0\metiers.dll
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\bin\Debug\net8.0\metiers.pdb
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.dll
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\refint\metiers.dll
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\metiers.pdb
+C:\Users\Lenovo\source\repos\plateforme e-santé\metiers\obj\Debug\net8.0\ref\metiers.dll

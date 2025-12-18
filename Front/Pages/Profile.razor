@@ -1,0 +1,175 @@
+﻿@page "/profile"
+
+@inject PharmacienService PharmacienService
+
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-uppercase text-secondary" style="letter-spacing: 1px;"> <i class="bi bi-person"></i> Mon Profil</h4>
+        @if (!isEditing)
+        {
+            <button class="btn btn-link text-warning text-decoration-none fw-bold" @onclick="EnableEdit">
+                <i class="bi bi-pencil"></i> MODIFIER
+            </button>
+        }
+        else
+        {
+            <div>
+                <button class="btn btn-success me-2" @onclick="SaveProfile">
+                    <i class="bi bi-check-lg"></i> ENREGISTRER
+                </button>
+                <button class="btn btn-secondary" @onclick="CancelEdit">
+                    <i class="bi bi-x-lg"></i> ANNULER
+                </button>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" @onclick="() => errorMessage = null" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Profile Card -->
+    <div class="card border-0 shadow-sm p-4">
+        @if (profile == null)
+        {
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Chargement...</span>
+                </div>
+                <p class="mt-2 text-muted">Chargement du profil...</p>
+            </div>
+        }
+        else
+        {
+            <!-- User Header -->
+            <div class="d-flex align-items-center mb-5">
+                <div class="rounded bg-light d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                    <i class="bi bi-person text-primary" style="font-size: 2rem;"></i>
+                </div>
+                <div>
+                    @if (isEditing)
+                    {
+                        <div class="d-flex gap-2">
+                            <input class="form-control form-control-lg fw-bold" @bind="profile.Nom" placeholder="Nom" />
+                            <input class="form-control form-control-lg fw-bold" @bind="profile.Prenom" placeholder="Prénom" />
+                        </div>
+                    }
+                    else
+                    {
+                        <h4 class="fw-bold mb-0">Phr. @profile.Nom @profile.Prenom</h4>
+                    }
+                </div>
+            </div>
+
+            <!-- Personal Info Section -->
+            <div class="mb-4">
+                <h6 class="text-uppercase text-secondary mb-3 border-bottom pb-2">
+                    <i class="bi bi-file-text text-warning me-2"></i> Informations Personnelles
+                </h6>
+                <div class="ps-3">
+                    <div class="mb-2">
+                        <i class="bi bi-envelope text-primary me-2"></i>
+                        <span class="text-muted">Email:</span> @profile.Email
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-telephone text-primary me-2"></i>
+                        <span class="text-muted">Téléphone:</span>
+                        @if (isEditing)
+                        {
+                            <input class="form-control d-inline-block w-auto" @bind="profile.Telephone" />
+                        }
+                        else
+                        {
+                            @profile.Telephone
+                        }
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-calendar text-warning me-2"></i>
+                        <span class="text-muted">Date de naissance:</span>
+                        @if (isEditing)
+                        {
+                            <input type="date" class="form-control d-inline-block w-auto" @bind="profile.DateNaissance" />
+                        }
+                        else
+                        {
+                            @(profile.DateNaissance.HasValue? profile.DateNaissance.Value.ToShortDateString() : "")
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private metiers.Pharmacien? profile;
+    private bool isEditing = false;
+    private metiers.Pharmacien? originalProfile;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProfile();
+    }
+
+    private async Task LoadProfile()
+    {
+        profile = await PharmacienService.GetProfileAsync();
+    }
+
+    private void EnableEdit()
+    {
+        if (profile != null)
+        {
+            // Create a copy to support cancel
+            originalProfile = new metiers.Pharmacien
+            {
+                Id = profile.Id,
+                Nom = profile.Nom,
+                Prenom = profile.Prenom,
+                Email = profile.Email,
+                Telephone = profile.Telephone,
+                DateNaissance = profile.DateNaissance
+            };
+            isEditing = true;
+            errorMessage = null;
+        }
+    }
+
+    private void CancelEdit()
+    {
+        if (originalProfile != null)
+        {
+            profile = originalProfile;
+        }
+        isEditing = false;
+        errorMessage = null;
+    }
+
+    private async Task SaveProfile()
+    {
+        errorMessage = null;
+        if (profile != null)
+        {
+            profile.Ordonnances = null;
+
+            var result = await PharmacienService.UpdateProfileAsync(profile);
+            if (result.IsSuccess)
+            {
+                isEditing = false;
+                // Reload to ensure we have the server state
+                await LoadProfile();
+            }
+            else
+            {
+                errorMessage = result.ErrorMessage;
+                Console.WriteLine("Update failed: " + errorMessage);
+            }
+        }
+    }
+}
